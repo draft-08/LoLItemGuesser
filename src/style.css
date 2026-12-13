@@ -1,0 +1,249 @@
+:root {
+    color-scheme: dark;
+    --bg: #0f1418;
+    --panel: #1a2229;
+    --text: #e8e6e3;
+    --muted: #8a949c;
+    --correct: #2e9e4f;
+    --partial: #d98f1f;
+    --wrong: #b53a32;
+    --accent: #c8aa6e;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(rgba(15, 20, 24, 0.75), rgba(15, 20, 24, 0.75)),
+        url("./assets/background.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+#app {
+    max-width: 800px;
+    margin: 24px auto;
+    padding: 24px 16px;
+    text-align: center;
+    background: rgba(15, 20, 24, 0.6);
+    backdrop-filter: blur(6px);
+    border-radius: 12px;
+}
+
+h1 {
+    margin: 0 0 20px;
+}
+
+h1 img {
+    display: block;
+    margin: 0 auto;
+    max-width: min(100%, 420px);
+    height: auto;
+}
+
+footer {
+    margin-top: 32px;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.toggle {
+    display: flex;
+}
+
+button {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid #2c3640;
+    padding: 8px 16px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.toggle button:first-child {
+    border-radius: 6px 0 0 6px;
+}
+
+.toggle button:last-child {
+    border-radius: 0 6px 6px 0;
+}
+
+#new-item {
+    border-radius: 6px;
+    color: var(--text);
+}
+
+button.active {
+    background: var(--accent);
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+#status {
+    color: var(--muted);
+    min-height: 1.5em;
+}
+
+.search {
+    position: relative;
+    max-width: 420px;
+    margin: 0 auto 24px;
+}
+
+#search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    font: inherit;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid #2c3640;
+    border-radius: 6px;
+}
+
+#suggestions {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+    background: var(--panel);
+    border: 1px solid #2c3640;
+    border-radius: 6px;
+    text-align: left;
+    z-index: 10;
+}
+
+#suggestions li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+#suggestions li:hover {
+    background: #26323b;
+}
+
+#suggestions img {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 4px;
+}
+
+th {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding-bottom: 4px;
+}
+
+.cell {
+    --final: var(--panel);
+    background: var(--final);
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    min-width: 80px;
+    white-space: pre-line;
+    /* respects line breaks in the text */
+}
+
+.cell.correct {
+    --final: var(--correct);
+}
+
+.cell.partial {
+    --final: var(--partial);
+}
+
+.cell.wrong {
+    --final: var(--wrong);
+}
+
+.cell img {
+    width: 48px;
+    height: 48px;
+    border-radius: 4px;
+}
+
+.item-name {
+    font-size: 0.75rem;
+    margin-top: 4px;
+}
+
+.arrow {
+    margin-left: 6px;
+    font-weight: 700;
+}
+
+/* ---------- Reveal animation (only rows with the "animate" class) ---------- */
+
+.animate .flip {
+    animation: flip var(--flip-duration) ease-in-out both;
+    animation-delay: calc(var(--i) * var(--flip-step));
+}
+
+.animate .item-win {
+    animation: reveal-win var(--win-duration) ease both;
+    animation-delay: var(--win-delay);
+}
+
+/* Turns 90 degrees (edge-on), changes color while invisible, and turns back */
+@keyframes flip {
+    0% {
+        transform: perspective(600px) rotateY(0deg);
+        background: var(--panel);
+        color: transparent;
+    }
+
+    49% {
+        background: var(--panel);
+        color: transparent;
+    }
+
+    50% {
+        transform: perspective(600px) rotateY(90deg);
+        background: var(--final);
+        color: var(--text);
+    }
+
+    100% {
+        transform: perspective(600px) rotateY(0deg);
+        background: var(--final);
+        color: var(--text);
+    }
+}
+
+@keyframes reveal-win {
+    from {
+        background: var(--panel);
+    }
+
+    to {
+        background: var(--correct);
+    }
+}

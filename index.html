@@ -1,0 +1,58 @@
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/src/assets/logo.png" />
+  <title>LoLItemGuesser</title>
+</head>
+
+<body>
+  <div id="app">
+    <h1>
+      <img src="/src/assets/logo.png" alt="LoLItemGuesser" />
+    </h1>
+
+    <div class="controls">
+      <div class="toggle" id="mode-toggle">
+        <button data-mode="daily" class="active">Daily</button>
+        <button data-mode="infinite">Infinite</button>
+      </div>
+      <div class="toggle" id="difficulty-toggle">
+        <button data-difficulty="normal" class="active">Normal</button>
+        <button data-difficulty="hard">Hard</button>
+      </div>
+      <button id="new-item" hidden>New item</button>
+    </div>
+
+    <p id="status"></p>
+
+    <div class="search">
+      <input id="search" type="text" placeholder="Type an item name..." autocomplete="off" />
+      <ul id="suggestions" hidden></ul>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Cost</th>
+            <th>Tier</th>
+            <th>Components</th>
+            <th>Tags</th>
+          </tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </div>
+    <footer>
+      LoLItemGuesser was created under Riot Games' "Legal Jibber Jabber" policy
+      using assets owned by Riot Games. Riot Games does not endorse or sponsor
+      this project.
+    </footer>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
